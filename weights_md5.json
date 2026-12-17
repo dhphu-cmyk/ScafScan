@@ -1,0 +1,25 @@
+{
+ "files": {
+  "ScafScan_weights_v1.0.0.zip": {
+   "md5": "78d8c6c4907f4f143a3ee1226c8db8d3",
+   "size": 108701037
+  },
+  "ScafScan_component_library_predicted_v1.0.0.zip": {
+   "md5": "c97d615bb07ff9863cec28f2c1eadb5c",
+   "size": 3781651
+  }
+ },
+ "contents": {
+  "ScafScan_weights_v1.0.0.zip": {
+   "models/LICENSE-WEIGHTS.md": "044f4893f3bb8caa3780cff9f7165a4c",
+   "models/scafscan_library_input.pt": "c3b7a80e72604641e661b8a6e4f67c6e",
+   "models/scafscan_locked.json": "466843a1e06a564df6ccddc88939b79c",
+   "models/scafscan_main_seed0.pt": "5a1c82f12dd18ec166fe53afee1d3e52",
+   "models/scafscan_main_seed1.pt": "a99698cee49092a5c424c0b3ccc54158",
+   "models/scafscan_main_seed2.pt": "cd0ae7639f5d5f9e05f81c66c11cf12e"
+  },
+  "ScafScan_component_library_predicted_v1.0.0.zip": {
+   "library/scafscan_component_library_predicted.jsonl.gz": "de7ab8f835cb8cb64b57308a93276607"
+  }
+ }
+}

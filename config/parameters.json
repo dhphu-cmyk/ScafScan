@@ -1,0 +1,105 @@
+{
+ "description": "Parameters of ScafScan 1.0.0 (simulator, training, ensemble, inference, evaluations). Source of each block in 'source'.",
+ "labels": {
+  "source": "pipeline/build_fixed_sets.py, pipeline/simulator.py",
+  "superclasses": 36, "pathways": 7, "classes": 119,
+  "vocabulary_rule": "superclasses and classes with at least 20 high-confidence components in the training partition",
+  "presence_rule": "a superclass is present when at least 3 peaks above the detection threshold receive at least 30% of their intensity from its constituents",
+  "fatty_superclasses_reported_separately": ["Fatty Acids and Conjugates", "Fatty acyls", "Fatty amides", "Fatty esters"]
+ },
+ "initial_simulator": {
+  "source": "pipeline/simulator.py, simulate_mixture (defaults)",
+  "solvents": ["DMSO-d6", "CD3OD", "CDCl3"], "p_solvents": [0.4, 0.4, 0.2],
+  "k_min": 2, "k_max": 30, "k_median": 14, "k_lognormal_sigma": 0.5,
+  "superclass_sampling_weight": "sqrt(number of components)",
+  "concentration_lognormal_sigma": 1.2, "dominant_components": "1-3, factor U(3, 20)",
+  "p_lit": 0.5, "lit_shift_noise_sd": {"dC": 0.15, "dH": 0.01},
+  "gnn_sd_c": 0.8, "gnn_sd_h": 0.12, "p_split_ch2": 0.1, "split_ch2_separation_ppm": [0.05, 0.6],
+  "transfer_factor": [0.5, 1.5],
+  "p_background": 0.7,
+  "p_background_group": {"lipid": 0.6, "sugar": 0.9, "choline": 0.4, "amino_acid": 0.4, "organic_acid": 0.3},
+  "background_compounds_per_group": "1-3", "background_conc_sd": 1.3, "background_shift_noise_sd": {"dC": 0.5, "dH": 0.05},
+  "offset_c": 0.3, "offset_h": 0.03, "merge_c": 0.3, "merge_h": 0.02,
+  "threshold_min": 60, "threshold_max": 800, "drop_max": 0.15,
+  "p_edited": 0.8, "p_flip_sign": 0.18, "flip_sign_fraction_factor": 0.3,
+  "p_solvent_peak": 0.5, "solvent_peaks": {"DMSO-d6": [39.52, 2.50], "CD3OD": [49.00, 3.31], "CDCl3": [77.16, 7.26]},
+  "t1_noise_lines_poisson_mean": 3
+ },
+ "deviation_aware_simulator": {
+  "source": "pipeline/simulator_deviation.py, simulate_mixture_deviation (defaults); deviation model from pipeline/estimate_deviation_model.py",
+  "drop_max": 0.0, "p_measured": 0.3,
+  "carbon_types": ["CH3", "CH2<100", "CH2>=100", "CH<100", "CH>=100"],
+  "min_observations_per_type": 20,
+  "spurious_peaks": "count = floor(r * number of CH-bearing carbons + U(0, 1)), r resampled from the estimation part"
+ },
+ "peak_encoding": {
+  "source": "scafscan/encoding.py",
+  "max_peaks": 512, "frequencies": 8, "dC_scale": 220, "dH_scale": 12,
+  "log_intensity_clip": [-4, 0], "features": 38
+ },
+ "network": {
+  "source": "scafscan/network.py",
+  "width": 256, "heads": 8, "isab_blocks": 4, "inducing_points": 32, "pooling_seeds": 1,
+  "parameters_main": 7338952, "parameters_library_input": 7348424
+ },
+ "training": {
+  "source": "pipeline/train_stage1.py, train_stage2.py, train_stage3.py",
+  "optimizer": "AdamW", "weight_decay": 0.01, "gradient_clip": 1.0,
+  "loss": "BCE(superclass) + 0.5 BCE(pathway) + 0.5 BCE(class) + 0.3 KL(intensity share)",
+  "domain_randomization_note": "In all three stages the simulator settings listed under domain_randomization were drawn anew for every training mixture, uniformly within the given ranges; the fixed values of initial_simulator are the defaults used for the fixed mixture sets. gnn_sd_scale multiplies gnn_sd_c and gnn_sd_h by two independent factors.",
+  "stage1": {"source": "pipeline/train_stage1.py (on-the-fly simulation)",
+             "lr": 3e-4, "warmup_steps": 1000, "schedule": "cosine", "batch_size": 128, "hours": 1.6, "eval_every": 2000,
+             "domain_randomization": {"p_lit": [0.3, 0.9], "gnn_sd_scale": [0.5, 1.5], "k_median": [8, 18], "threshold_min": [30, 100],
+                                      "threshold_max": [300, 1200], "p_background": [0.5, 0.9], "background_conc_sd": [0.8, 1.6],
+                                      "p_split_ch2": [0.05, 0.3], "offset_c": [0.1, 0.5], "offset_h": [0.01, 0.05]},
+             "variants": "lit_only: p_lit 1.0; no_background: p_background 0.0"},
+  "stage2": {"source": "pipeline/generate_batches_stage2.py (8 shards of 200,000 mixtures), pipeline/train_stage2.py",
+             "lr": 3e-4, "batch_size": 256, "hours": 1.35, "mixtures": 1600000,
+             "domain_randomization": {"p_lit": [0.3, 0.9], "gnn_sd_scale": [0.5, 1.5], "k_median": [8, 18], "threshold_min": [30, 100],
+                                      "threshold_max": [300, 1200], "p_background": [0.5, 0.9], "background_conc_sd": [0.8, 1.6],
+                                      "p_split_ch2": [0.05, 0.3], "offset_c": [0.1, 0.5], "offset_h": [0.01, 0.05]},
+             "augmentation": "per-mixture and per-peak shift jitter (dC 0.2 and 0.1 ppm, dH 0.02 and 0.005 ppm), intensity jitter, sign removed in 10% of mixtures, dropout of up to 15% of peaks keeping the strongest"},
+  "stage3": {"source": "pipeline/generate_batches_stage3.py (deviation-aware simulator), pipeline/train_stage3.py",
+             "lr": 1e-4, "warmup_steps": 200, "batch_size": 256, "hours": 1.35, "mixtures_per_candidate": 800000,
+             "domain_randomization": {"p_lit": [0.3, 0.9], "k_median": [8, 18], "threshold_min": [30, 100], "threshold_max": [300, 1200],
+                                      "p_background": [0.5, 0.9], "background_conc_sd": [0.8, 1.6], "offset_c": [0.1, 0.5],
+                                      "offset_h": [0.01, 0.05], "drop_max": 0.0},
+             "max_steps": "number of stage-2 steps"},
+  "early_stopping": "macro AUPRC over superclasses with at least 20 positive mixtures on the simulated validation set (3,000 mixtures)"
+ },
+ "ensemble_and_selection": {
+  "source": "pipeline/select_stage3.py, models/scafscan_locked.json",
+  "zbar": "(mean of the three main networks + library-input network) / 2",
+  "temperature": 1.1888, "w_library_rank": 0.3,
+  "selection": "two stage-3 candidates x w in {0, 0.1, ..., 1.0}, macro AUPRC over superclasses with at least 10 positive mixtures on the development set, ties toward smaller w"
+ },
+ "library_baseline": {
+  "source": "scafscan/library.py",
+  "tolerance_dC_ppm": 1.5, "tolerance_dH_ppm": 0.08, "min_peaks_per_entry": 4, "best_entries_averaged": 3
+ },
+ "inference": {
+  "source": "scafscan/predict.py, scafscan/impurity_filter.py, scafscan/fatty_chain.py, scafscan/evidence.py",
+  "impurity_tolerance": {"dH": 0.03, "dC": 0.6}, "residual_solvent_tolerance": {"dH": 0.05, "dC": 1.2},
+  "water_t1_streak": {"min_peaks": 4, "dH_window": 0.015, "min_dC_span": 60, "max_distance_to_water_dH": 0.15},
+  "primary_metabolite_region_tolerance": {"dH": 0.05, "dC": 1.0},
+  "intensity_share_tiers": {"major": 0.10, "minor": 0.03},
+  "evidence_peaks_per_superclass": 5
+ },
+ "acceptance_criteria_locked_test_set": {
+  "source": "pipeline/score_locked_test_stage3.py",
+  "primary_endpoint": "macro AUPRC over superclasses with at least 5 distinct high-confidence compounds in the locked test set",
+  "margin_over_library_baseline": 0.05, "ci": "compound-level bootstrap, 2000 replicates, 95%",
+  "pathway_condition": "no pathway more than 0.05 below the library baseline (Carbohydrates and Amino acids and Peptides excluded)",
+  "ece_max": 0.05, "ece_bins": 15
+ },
+ "evaluations": {
+  "source": "pipeline/evaluate_*.py",
+  "spike_in": {"levels": [0.03, 0.1, 0.3, 1.0], "max_compounds_per_superclass": 15, "min_eligible_per_superclass": 10,
+               "merge_tolerance": {"dH": 0.02, "dC": 0.3}, "detectable": "lower 95% bound of the detection rate >= 0.50",
+               "bootstrap": 2000},
+  "co_isolated": {"min_compounds": 3, "max_compounds": 20, "abundance": "LogNormal(0, 1)", "intensity_cut": 0.02,
+                  "merge_tolerance": {"dH": 0.02, "dC": 0.3}, "bootstrap": "2000 replicates of articles"},
+  "multi_scaffold": {"co_isolated_mixtures_combined": [2, 4], "weights": "Dirichlet(1)", "primary_metabolites_added": [3, 8],
+                     "background_fraction": [0.2, 0.6], "bootstrap": "2000 replicates of mixtures"}
+ }
+}

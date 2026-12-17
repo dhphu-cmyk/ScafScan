@@ -1,0 +1,899 @@
+{
+ "meta": {
+  "scafscan_version": "1.0.0",
+  "model": "ScafScan 1.0.0 (locked model: second stage-3 candidate)",
+  "temperature": 1.1888,
+  "intensity_share_tiers": {
+   "major": 0.1,
+   "minor": 0.03,
+   "note": "major >= 0.10, minor 0.03-0.10, trace < 0.03; chosen on the development set"
+  },
+  "library": "scafscan_component_library_predicted.jsonl.gz",
+  "n_samples": 2
+ },
+ "samples": [
+  {
+   "sample": "E1",
+   "file": "hsqc_peaks.csv",
+   "solvent": "DMSO-d6",
+   "encodings": [
+    "DMSO-d6"
+   ],
+   "mode": "crude",
+   "impurity_filter": true,
+   "n_peaks_in": 113,
+   "n_peaks_removed": 1,
+   "n_peaks_used": 112,
+   "removed_peaks": [
+    {
+     "dH": 2.4967,
+     "dC": 39.776,
+     "reason": "residual solvent"
+    }
+   ],
+   "marked_peaks": [
+    {
+     "dH": 3.5109,
+     "dC": 69.662,
+     "impurity": "PEG (in-house)"
+    },
+    {
+     "dH": 1.272,
+     "dC": 22.02,
+     "impurity": "hexane CH2"
+    },
+    {
+     "dH": 1.2338,
+     "dC": 31.162,
+     "impurity": "hexane CH2"
+    },
+    {
+     "dH": 0.8511,
+     "dC": 13.933,
+     "impurity": "hexane/grease CH3"
+    }
+   ],
+   "top5": [
+    {
+     "rank": 1,
+     "superclass": "Triterpenoids",
+     "P": 0.988,
+     "intensity_share": 0.719,
+     "tier": "major",
+     "rank_across_samples": 2,
+     "notes": [],
+     "evidence_peaks": [
+      {
+       "dH": 0.899,
+       "dC": 28.17,
+       "delta_logit": 0.374,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.473,
+       "dC": 46.98,
+       "delta_logit": 0.205,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.679,
+       "dC": 16.04,
+       "delta_logit": 0.189,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.755,
+       "dC": 16.92,
+       "delta_logit": 0.184,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.985,
+       "dC": 18.15,
+       "delta_logit": 0.178,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "superclass": "Sesquiterpenoids",
+     "P": 0.455,
+     "intensity_share": 0.022,
+     "tier": "trace",
+     "rank_across_samples": 2,
+     "notes": [],
+     "evidence_peaks": [
+      {
+       "dH": 1.693,
+       "dC": 8.48,
+       "delta_logit": 0.273,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.999,
+       "dC": 7.25,
+       "delta_logit": 0.258,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.234,
+       "dC": 28.88,
+       "delta_logit": 0.131,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.09,
+       "dC": 25.54,
+       "delta_logit": 0.102,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.76,
+       "dC": 9.54,
+       "delta_logit": 0.1,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    },
+    {
+     "rank": 3,
+     "superclass": "Chromanes",
+     "P": 0.414,
+     "intensity_share": 0.015,
+     "tier": "trace",
+     "rank_across_samples": 2,
+     "notes": [],
+     "evidence_peaks": [
+      {
+       "dH": 6.046,
+       "dC": 105.17,
+       "delta_logit": 0.843,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 6.372,
+       "dC": 93.39,
+       "delta_logit": 0.799,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 2.975,
+       "dC": 32.92,
+       "delta_logit": 0.334,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 6.161,
+       "dC": 105.17,
+       "delta_logit": 0.287,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.999,
+       "dC": 7.25,
+       "delta_logit": 0.208,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    },
+    {
+     "rank": 4,
+     "superclass": "Steroids",
+     "P": 0.323,
+     "intensity_share": 0.019,
+     "tier": "trace",
+     "rank_across_samples": 2,
+     "notes": [
+      "common in crude extracts; may be trace only"
+     ],
+     "evidence_peaks": [
+      {
+       "dH": 1.234,
+       "dC": 28.88,
+       "delta_logit": 0.249,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.832,
+       "dC": 11.82,
+       "delta_logit": 0.165,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.822,
+       "dC": 19.56,
+       "delta_logit": 0.145,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.937,
+       "dC": 19.21,
+       "delta_logit": 0.111,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.842,
+       "dC": 22.55,
+       "delta_logit": 0.102,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    },
+    {
+     "rank": 5,
+     "superclass": "Cyclic polyketides",
+     "P": 0.297,
+     "intensity_share": 0.01,
+     "tier": "trace",
+     "rank_across_samples": 2,
+     "notes": [],
+     "evidence_peaks": [
+      {
+       "dH": 1.999,
+       "dC": 7.25,
+       "delta_logit": 0.359,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.76,
+       "dC": 9.54,
+       "delta_logit": 0.282,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.832,
+       "dC": 11.82,
+       "delta_logit": 0.216,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.693,
+       "dC": 8.48,
+       "delta_logit": 0.212,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 6.372,
+       "dC": 93.39,
+       "delta_logit": 0.202,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    }
+   ],
+   "weakly_recognised_superclasses": [
+    {
+     "superclass": "Phenolic acids (C6-C1)",
+     "P": 0.256,
+     "rank_in_sample_32": 8,
+     "rank_across_samples": 1
+    },
+    {
+     "superclass": "Phenylpropanoids (C6-C3)",
+     "P": 0.021,
+     "rank_in_sample_32": 31,
+     "rank_across_samples": 2
+    }
+   ],
+   "fatty_chain": {
+    "level": "B",
+    "meaning": "alkyl chain only; saturated acyl chain or grease/hexane impurity",
+    "region_counts": {
+     "chain_CH2": 1,
+     "terminal_CH3": 1,
+     "alpha_CH2": 2,
+     "beta_CH2": 0,
+     "olefinic_CH": 0,
+     "allylic_CH2": 0,
+     "bis_allylic_CH2": 0
+    },
+    "P_fatty": 0.223,
+    "rank_P_fatty_across_samples": 2
+   },
+   "P_36": {
+    "Anthranilic acid alkaloids": 0.0411,
+    "Apocarotenoids": 0.1021,
+    "Aromatic polyketides": 0.0946,
+    "Chromanes": 0.4143,
+    "Coumarins": 0.1041,
+    "Cyclic polyketides": 0.2969,
+    "Diarylheptanoids": 0.0191,
+    "Diterpenoids": 0.2664,
+    "Fatty Acids and Conjugates": 0.0502,
+    "Fatty acyls": 0.2233,
+    "Fatty amides": 0.0446,
+    "Fatty esters": 0.0543,
+    "Flavonoids": 0.2859,
+    "Histidine alkaloids": 0.0215,
+    "Isoflavonoids": 0.137,
+    "Lignans": 0.1332,
+    "Linear polyketides": 0.0992,
+    "Lysine alkaloids": 0.0813,
+    "Meroterpenoids": 0.0413,
+    "Monoterpenoids": 0.1246,
+    "Naphthalenes": 0.0907,
+    "Nicotinic acid alkaloids": 0.0473,
+    "Ornithine alkaloids": 0.1605,
+    "Phenolic acids (C6-C1)": 0.256,
+    "Phenylpropanoids (C6-C3)": 0.0209,
+    "Phloroglucinols": 0.1543,
+    "Polycyclic aromatic polyketides": 0.0973,
+    "Pseudoalkaloids (transamidation)": 0.1228,
+    "Sesquiterpenoids": 0.4548,
+    "Small peptides": 0.0393,
+    "Steroids": 0.3234,
+    "Stilbenoids": 0.0659,
+    "Triterpenoids": 0.988,
+    "Tryptophan alkaloids": 0.0679,
+    "Tyrosine alkaloids": 0.0742,
+    "Xanthones": 0.1756
+   },
+   "intensity_share_36": {
+    "Anthranilic acid alkaloids": 0.0011,
+    "Apocarotenoids": 0.0053,
+    "Aromatic polyketides": 0.0021,
+    "Chromanes": 0.0146,
+    "Coumarins": 0.0037,
+    "Cyclic polyketides": 0.0102,
+    "Diarylheptanoids": 0.0004,
+    "Diterpenoids": 0.0165,
+    "Fatty Acids and Conjugates": 0.002,
+    "Fatty acyls": 0.0121,
+    "Fatty amides": 0.0007,
+    "Fatty esters": 0.0016,
+    "Flavonoids": 0.0168,
+    "Histidine alkaloids": 0.0004,
+    "Isoflavonoids": 0.0067,
+    "Lignans": 0.0032,
+    "Linear polyketides": 0.0024,
+    "Lysine alkaloids": 0.0019,
+    "Meroterpenoids": 0.0008,
+    "Monoterpenoids": 0.0041,
+    "Naphthalenes": 0.0032,
+    "Nicotinic acid alkaloids": 0.0011,
+    "Ornithine alkaloids": 0.0046,
+    "Phenolic acids (C6-C1)": 0.0129,
+    "Phenylpropanoids (C6-C3)": 0.0004,
+    "Phloroglucinols": 0.0054,
+    "Polycyclic aromatic polyketides": 0.0039,
+    "Pseudoalkaloids (transamidation)": 0.003,
+    "Sesquiterpenoids": 0.022,
+    "Small peptides": 0.0006,
+    "Steroids": 0.0194,
+    "Stilbenoids": 0.0014,
+    "Triterpenoids": 0.7194,
+    "Tryptophan alkaloids": 0.0015,
+    "Tyrosine alkaloids": 0.0011,
+    "Xanthones": 0.0089
+   },
+   "library_baseline_36": {
+    "Anthranilic acid alkaloids": 0.4943,
+    "Apocarotenoids": 0.6519,
+    "Aromatic polyketides": 0.4956,
+    "Chromanes": 0.5606,
+    "Coumarins": 0.5,
+    "Cyclic polyketides": 0.5608,
+    "Diarylheptanoids": 0.3387,
+    "Diterpenoids": 0.7325,
+    "Fatty Acids and Conjugates": 0.6944,
+    "Fatty acyls": 1.0,
+    "Fatty amides": 0.833,
+    "Fatty esters": 0.7521,
+    "Flavonoids": 0.6028,
+    "Histidine alkaloids": 0.454,
+    "Isoflavonoids": 0.6667,
+    "Lignans": 0.6448,
+    "Linear polyketides": 0.6364,
+    "Lysine alkaloids": 0.6819,
+    "Meroterpenoids": 0.5101,
+    "Monoterpenoids": 0.7738,
+    "Naphthalenes": 0.5516,
+    "Nicotinic acid alkaloids": 0.5333,
+    "Ornithine alkaloids": 0.5175,
+    "Phenolic acids (C6-C1)": 0.6167,
+    "Phenylpropanoids (C6-C3)": 0.2992,
+    "Phloroglucinols": 0.5238,
+    "Polycyclic aromatic polyketides": 0.5,
+    "Pseudoalkaloids (transamidation)": 0.6448,
+    "Sesquiterpenoids": 0.8121,
+    "Small peptides": 0.6333,
+    "Steroids": 0.6275,
+    "Stilbenoids": 0.332,
+    "Triterpenoids": 0.7662,
+    "Tryptophan alkaloids": 0.4282,
+    "Tyrosine alkaloids": 0.4921,
+    "Xanthones": 0.5
+   }
+  },
+  {
+   "sample": "E2",
+   "file": "hsqc_peaks.csv",
+   "solvent": "DMSO-d6",
+   "encodings": [
+    "DMSO-d6"
+   ],
+   "mode": "crude",
+   "impurity_filter": true,
+   "n_peaks_in": 156,
+   "n_peaks_removed": 9,
+   "n_peaks_used": 147,
+   "removed_peaks": [
+    {
+     "dH": 3.439,
+     "dC": 61.178,
+     "reason": "water t1 streak"
+    },
+    {
+     "dH": 3.4273,
+     "dC": 73.097,
+     "reason": "water t1 streak"
+    },
+    {
+     "dH": 3.4156,
+     "dC": 67.299,
+     "reason": "water t1 streak"
+    },
+    {
+     "dH": 3.4156,
+     "dC": 62.95,
+     "reason": "water t1 streak"
+    },
+    {
+     "dH": 3.4156,
+     "dC": -10.016,
+     "reason": "water t1 streak"
+    },
+    {
+     "dH": 3.4038,
+     "dC": 148.963,
+     "reason": "water t1 streak"
+    },
+    {
+     "dH": 3.4038,
+     "dC": -10.822,
+     "reason": "water t1 streak"
+    },
+    {
+     "dH": 3.3921,
+     "dC": 149.929,
+     "reason": "water t1 streak"
+    },
+    {
+     "dH": 2.5005,
+     "dC": 39.755,
+     "reason": "residual solvent"
+    }
+   ],
+   "marked_peaks": [
+    {
+     "dH": 3.5094,
+     "dC": 69.876,
+     "impurity": "PEG (in-house)"
+    },
+    {
+     "dH": 1.2569,
+     "dC": 22.037,
+     "impurity": "hexane CH2"
+    },
+    {
+     "dH": 1.2334,
+     "dC": 31.379,
+     "impurity": "hexane CH2"
+    },
+    {
+     "dH": 1.2334,
+     "dC": 28.963,
+     "impurity": "grease CH2"
+    },
+    {
+     "dH": 0.8463,
+     "dC": 13.822,
+     "impurity": "hexane/grease CH3"
+    }
+   ],
+   "top5": [
+    {
+     "rank": 1,
+     "superclass": "Triterpenoids",
+     "P": 0.992,
+     "intensity_share": 0.661,
+     "tier": "major",
+     "rank_across_samples": 1,
+     "notes": [],
+     "evidence_peaks": [
+      {
+       "dH": 0.87,
+       "dC": 28.16,
+       "delta_logit": 0.276,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.788,
+       "dC": 27.51,
+       "delta_logit": 0.193,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 4.507,
+       "dC": 109.66,
+       "delta_logit": 0.17,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.058,
+       "dC": 45.72,
+       "delta_logit": 0.162,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.764,
+       "dC": 15.92,
+       "delta_logit": 0.161,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    },
+    {
+     "rank": 2,
+     "superclass": "Chromanes",
+     "P": 0.604,
+     "intensity_share": 0.047,
+     "tier": "minor",
+     "rank_across_samples": 1,
+     "notes": [],
+     "evidence_peaks": [
+      {
+       "dH": 2.383,
+       "dC": 19.94,
+       "delta_logit": 0.673,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 6.677,
+       "dC": 90.17,
+       "delta_logit": 0.523,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 6.501,
+       "dC": 95.0,
+       "delta_logit": 0.369,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 6.231,
+       "dC": 108.21,
+       "delta_logit": 0.312,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 6.184,
+       "dC": 107.73,
+       "delta_logit": 0.276,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    },
+    {
+     "rank": 3,
+     "superclass": "Sesquiterpenoids",
+     "P": 0.545,
+     "intensity_share": 0.039,
+     "tier": "minor",
+     "rank_across_samples": 1,
+     "notes": [],
+     "evidence_peaks": [
+      {
+       "dH": 1.984,
+       "dC": 7.22,
+       "delta_logit": 0.191,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.01,
+       "dC": 15.76,
+       "delta_logit": 0.112,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 3.099,
+       "dC": 53.12,
+       "delta_logit": 0.1,
+       "possible_impurity": null,
+       "primary_metabolite_region": "quaternary ammonium N+(CH3)3"
+      },
+      {
+       "dH": 1.761,
+       "dC": 23.0,
+       "delta_logit": 0.087,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 2.723,
+       "dC": 40.88,
+       "delta_logit": 0.081,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    },
+    {
+     "rank": 4,
+     "superclass": "Steroids",
+     "P": 0.506,
+     "intensity_share": 0.022,
+     "tier": "trace",
+     "rank_across_samples": 1,
+     "notes": [
+      "common in crude extracts; may be trace only"
+     ],
+     "evidence_peaks": [
+      {
+       "dH": 0.541,
+       "dC": 13.82,
+       "delta_logit": 0.339,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 3.099,
+       "dC": 53.12,
+       "delta_logit": 0.231,
+       "possible_impurity": null,
+       "primary_metabolite_region": "quaternary ammonium N+(CH3)3"
+      },
+      {
+       "dH": 0.823,
+       "dC": 12.05,
+       "delta_logit": 0.133,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 0.893,
+       "dC": 18.66,
+       "delta_logit": 0.112,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 7.522,
+       "dC": 130.28,
+       "delta_logit": 0.104,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    },
+    {
+     "rank": 5,
+     "superclass": "Diterpenoids",
+     "P": 0.373,
+     "intensity_share": 0.041,
+     "tier": "minor",
+     "rank_across_samples": 1,
+     "notes": [],
+     "evidence_peaks": [
+      {
+       "dH": 4.683,
+       "dC": 109.66,
+       "delta_logit": 0.149,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.316,
+       "dC": 18.01,
+       "delta_logit": 0.137,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.445,
+       "dC": 18.01,
+       "delta_logit": 0.106,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 1.538,
+       "dC": 38.3,
+       "delta_logit": 0.104,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      },
+      {
+       "dH": 2.113,
+       "dC": 52.48,
+       "delta_logit": 0.101,
+       "possible_impurity": null,
+       "primary_metabolite_region": null
+      }
+     ]
+    }
+   ],
+   "weakly_recognised_superclasses": [
+    {
+     "superclass": "Phenolic acids (C6-C1)",
+     "P": 0.054,
+     "rank_in_sample_32": 29,
+     "rank_across_samples": 2
+    },
+    {
+     "superclass": "Phenylpropanoids (C6-C3)",
+     "P": 0.053,
+     "rank_in_sample_32": 30,
+     "rank_across_samples": 1
+    }
+   ],
+   "fatty_chain": {
+    "level": "A",
+    "meaning": "acyl chain present",
+    "region_counts": {
+     "chain_CH2": 2,
+     "terminal_CH3": 1,
+     "alpha_CH2": 3,
+     "beta_CH2": 2,
+     "olefinic_CH": 1,
+     "allylic_CH2": 1,
+     "bis_allylic_CH2": 0
+    },
+    "P_fatty": 0.321,
+    "rank_P_fatty_across_samples": 1
+   },
+   "P_36": {
+    "Anthranilic acid alkaloids": 0.0913,
+    "Apocarotenoids": 0.0688,
+    "Aromatic polyketides": 0.3031,
+    "Chromanes": 0.6038,
+    "Coumarins": 0.2355,
+    "Cyclic polyketides": 0.3038,
+    "Diarylheptanoids": 0.0265,
+    "Diterpenoids": 0.3733,
+    "Fatty Acids and Conjugates": 0.0766,
+    "Fatty acyls": 0.3207,
+    "Fatty amides": 0.0625,
+    "Fatty esters": 0.0899,
+    "Flavonoids": 0.3484,
+    "Histidine alkaloids": 0.0289,
+    "Isoflavonoids": 0.2259,
+    "Lignans": 0.1959,
+    "Linear polyketides": 0.0982,
+    "Lysine alkaloids": 0.1659,
+    "Meroterpenoids": 0.1258,
+    "Monoterpenoids": 0.1912,
+    "Naphthalenes": 0.1244,
+    "Nicotinic acid alkaloids": 0.0729,
+    "Ornithine alkaloids": 0.1676,
+    "Phenolic acids (C6-C1)": 0.0544,
+    "Phenylpropanoids (C6-C3)": 0.053,
+    "Phloroglucinols": 0.2049,
+    "Polycyclic aromatic polyketides": 0.1172,
+    "Pseudoalkaloids (transamidation)": 0.2205,
+    "Sesquiterpenoids": 0.5449,
+    "Small peptides": 0.0606,
+    "Steroids": 0.5065,
+    "Stilbenoids": 0.1082,
+    "Triterpenoids": 0.9919,
+    "Tryptophan alkaloids": 0.1272,
+    "Tyrosine alkaloids": 0.0916,
+    "Xanthones": 0.2096
+   },
+   "intensity_share_36": {
+    "Anthranilic acid alkaloids": 0.0017,
+    "Apocarotenoids": 0.0017,
+    "Aromatic polyketides": 0.0137,
+    "Chromanes": 0.0468,
+    "Coumarins": 0.0095,
+    "Cyclic polyketides": 0.0114,
+    "Diarylheptanoids": 0.0003,
+    "Diterpenoids": 0.0411,
+    "Fatty Acids and Conjugates": 0.003,
+    "Fatty acyls": 0.0196,
+    "Fatty amides": 0.0012,
+    "Fatty esters": 0.0035,
+    "Flavonoids": 0.0091,
+    "Histidine alkaloids": 0.0004,
+    "Isoflavonoids": 0.0079,
+    "Lignans": 0.004,
+    "Linear polyketides": 0.0025,
+    "Lysine alkaloids": 0.0033,
+    "Meroterpenoids": 0.0033,
+    "Monoterpenoids": 0.0067,
+    "Naphthalenes": 0.0043,
+    "Nicotinic acid alkaloids": 0.002,
+    "Ornithine alkaloids": 0.0039,
+    "Phenolic acids (C6-C1)": 0.0008,
+    "Phenylpropanoids (C6-C3)": 0.0006,
+    "Phloroglucinols": 0.0074,
+    "Polycyclic aromatic polyketides": 0.0023,
+    "Pseudoalkaloids (transamidation)": 0.0073,
+    "Sesquiterpenoids": 0.0386,
+    "Small peptides": 0.0009,
+    "Steroids": 0.0219,
+    "Stilbenoids": 0.0017,
+    "Triterpenoids": 0.6613,
+    "Tryptophan alkaloids": 0.0021,
+    "Tyrosine alkaloids": 0.0012,
+    "Xanthones": 0.0065
+   },
+   "library_baseline_36": {
+    "Anthranilic acid alkaloids": 0.5718,
+    "Apocarotenoids": 0.609,
+    "Aromatic polyketides": 0.68,
+    "Chromanes": 0.7613,
+    "Coumarins": 0.6097,
+    "Cyclic polyketides": 0.5794,
+    "Diarylheptanoids": 0.4279,
+    "Diterpenoids": 0.7875,
+    "Fatty Acids and Conjugates": 0.9444,
+    "Fatty acyls": 1.0,
+    "Fatty amides": 0.8701,
+    "Fatty esters": 0.8902,
+    "Flavonoids": 0.6825,
+    "Histidine alkaloids": 0.4762,
+    "Isoflavonoids": 0.6667,
+    "Lignans": 0.6432,
+    "Linear polyketides": 0.7527,
+    "Lysine alkaloids": 0.7389,
+    "Meroterpenoids": 0.6263,
+    "Monoterpenoids": 0.9107,
+    "Naphthalenes": 0.6806,
+    "Nicotinic acid alkaloids": 0.6944,
+    "Ornithine alkaloids": 0.6571,
+    "Phenolic acids (C6-C1)": 0.4663,
+    "Phenylpropanoids (C6-C3)": 0.3917,
+    "Phloroglucinols": 0.6595,
+    "Polycyclic aromatic polyketides": 0.5,
+    "Pseudoalkaloids (transamidation)": 0.785,
+    "Sesquiterpenoids": 0.9091,
+    "Small peptides": 0.7,
+    "Steroids": 0.7388,
+    "Stilbenoids": 0.4307,
+    "Triterpenoids": 0.8338,
+    "Tryptophan alkaloids": 0.575,
+    "Tyrosine alkaloids": 0.5,
+    "Xanthones": 0.6389
+   }
+  }
+ ]
+}

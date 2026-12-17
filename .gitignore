@@ -1,0 +1,12 @@
+models/*
+!models/README.md
+library/*
+!library/README.md
+__pycache__/
+*.pyc
+results*/
+runs/
+workdir/
+*.zip
+.venv/
+venv/

@@ -1,0 +1,14 @@
+# Versions of the desktop environment used for the evaluations (Python 3.12.10, Windows 11). The one-carbon-group baseline
+# and the two analyses added after the evaluations (pipeline/additional_analyses/) ran with NumPy 2.5.5 and RDKit 2026.9.3,
+# and the release tests used NumPy 2.5.5 with the same SciPy and PyTorch versions.
+# Training on Kaggle used the default Kaggle Python image of December 2026; its package versions were not recorded.
+numpy==2.5.4
+scipy==1.18.1
+torch==2.15.0
+scikit-learn==1.9.1
+rdkit==2026.9.1
+nmrglue==0.12
+matplotlib==3.11.2
+pandas==3.1.0
+h5py==3.16.0
+# DeepSAT comparison (deepsat_kernel.py, run on Kaggle): tensorflow 2.21.0 with tf-keras 2.21

@@ -12,8 +12,10 @@ python -m scafscan --peaks A.csv B.csv --solvent DMSO-d6 --out results
   --no-evidence     skip the occlusion analysis (faster)
   --models DIR      folder with the locked weights and scafscan_locked.json (default models/)
   --library FILE    component library (default library/scafscan_component_library_predicted.jsonl.gz)
+  --threads N       CPU threads used by PyTorch (default 8)
+  --out DIR         output folder, created if missing
 Outputs in --out: <sample>.md (report) and scafscan_batch.json (P and intensity share of all 36 superclasses, removed and marked
-peaks, evidence peaks, fatty-chain flag).
+peaks, evidence peaks, fatty-chain flag; the options of the run in meta.run_options). The options are also printed at the start.
 The same steps and display rules were used for the crude extracts of the article.
 """
 import argparse
@@ -208,20 +210,40 @@ def expand_inputs(items):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m scafscan", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--peaks", nargs="+", required=True); ap.add_argument("--solvent", required=True)
-    ap.add_argument("--mode", default="crude", choices=["crude", "pure"]); ap.add_argument("--no-filter", action="store_true")
-    ap.add_argument("--no-evidence", action="store_true"); ap.add_argument("--out", required=True)
-    ap.add_argument("--models"); ap.add_argument("--library"); ap.add_argument("--threads", type=int, default=8)
+    ap.add_argument("--peaks", nargs="+", required=True, metavar="CSV_OR_FOLDER",
+                    help="HSQC peak lists (CSV with columns c, h, i), folders or quoted wildcards; required")
+    ap.add_argument("--solvent", required=True,
+                    help="NMR solvent: DMSO-d6, CD3OD or CDCl3 (encoded), or Acetone-d6 (three encodings, median P); required")
+    ap.add_argument("--mode", default="crude", choices=["crude", "pure"],
+                    help="crude: extracts and fractions; pure: isolated compounds, PEG peaks also removed (default: crude)")
+    ap.add_argument("--no-filter", action="store_true",
+                    help="skip the impurity filter; impurity peaks are still marked (default: filter on)")
+    ap.add_argument("--no-evidence", action="store_true",
+                    help="skip the occlusion analysis that finds evidence peaks; faster (default: analysis on)")
+    ap.add_argument("--out", required=True, metavar="DIR",
+                    help="output folder for <sample>.md and scafscan_batch.json, created if missing; required")
+    ap.add_argument("--models", metavar="DIR",
+                    help="folder with the locked weights and scafscan_locked.json (default: models/)")
+    ap.add_argument("--library", metavar="FILE",
+                    help="component library (default: library/scafscan_component_library_predicted.jsonl.gz)")
+    ap.add_argument("--threads", type=int, default=8, metavar="N", help="number of CPU threads used by PyTorch (default: 8)")
     a = ap.parse_args(argv)
     if a.solvent not in SOLVENTS and a.solvent not in SOLVENT_KEY:
         ap.error(f"unknown solvent {a.solvent}; accepted: {', '.join(SOLVENTS)} (encoded) and Acetone-d6 (three encodings, median P)")
+    if a.threads < 1:
+        ap.error("--threads must be at least 1")
     files = expand_inputs(a.peaks)
     torch.set_num_threads(a.threads)
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    options = {"solvent": a.solvent, "mode": a.mode, "impurity_filter": not a.no_filter, "evidence_analysis": not a.no_evidence,
+               "models": a.models or "models/ (default)", "library": a.library or "library/ (default)", "threads": a.threads,
+               "n_files": len(files)}
+    print("ScafScan " + __version__ + ": " + ", ".join(f"{k}={v}" for k, v in options.items()), flush=True)
     try:
         meta, res = run(files, a.solvent, a.mode, a.no_filter, a.no_evidence, a.models, a.library)
     except (FileNotFoundError, ValueError) as e:
         sys.exit(f"error: {e}")
+    meta["run_options"] = options
     for k in res:
         (out / f"{k['sample']}.md").write_text(report(k, len(res)), encoding="utf-8")
     (out / "scafscan_batch.json").write_text(json.dumps({"meta": meta, "samples": res}, ensure_ascii=False, indent=1), encoding="utf-8")

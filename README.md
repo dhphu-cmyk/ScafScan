@@ -100,7 +100,13 @@ python -m scafscan --peaks sample1.csv sample2.csv --solvent DMSO-d6 --out resul
 | `--mode` | `crude` (default; extracts and fractions) or `pure` (isolated compounds; PEG peaks are also removed) |
 | `--no-filter` | skip the impurity filter (impurity peaks are still marked) |
 | `--no-evidence` | skip the occlusion analysis (faster) |
-| `--models`, `--library` | other folders for the weights and the component library |
+| `--out` | output folder (required; created if missing) |
+| `--models` | folder with the locked weights and `scafscan_locked.json` (default `models/`) |
+| `--library` | component library file (default `library/scafscan_component_library_predicted.jsonl.gz`) |
+| `--threads` | number of CPU threads used by PyTorch (default 8) |
+
+`python -m scafscan --help` lists the same options. The options of a run are printed when it starts and stored in
+`meta.run_options` of `scafscan_batch.json`.
 
 Outputs in `--out`: one Markdown report per sample and `scafscan_batch.json` (P, intensity share and library-baseline score of
 all 36 superclasses, removed and marked peaks, evidence peaks, fatty-chain flag). A few seconds per sample on a desktop CPU
